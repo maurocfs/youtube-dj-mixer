@@ -5,129 +5,292 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DJ MIXER</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #101216;
-  color: #f5f5f5;
+  background: #17191d;
+  color: #e8e9eb;
   font-family: Arial, sans-serif;
 }
+
 header {
   padding: 22px 30px;
-  border-bottom: 1px solid #30343b;
+  background: #202329;
+  border-bottom: 1px solid #383d45;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.logo { font-size: 25px; font-weight: bold; letter-spacing: 3px; }
-.tagline { color: #858b96; font-size: 12px; }
-main { max-width: 1400px; margin: auto; padding: 25px; }
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.logo span { color: #f28b35; }
+
+.subtitle {
+  color: #89919d;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1450px;
+  margin: auto;
+  padding: 25px;
+}
+
 .decks {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 18px;
 }
+
 .deck {
-  background: #1b1f26;
-  border: 1px solid #343943;
-  border-radius: 12px;
-  padding: 16px;
+  background: #24282f;
+  border: 1px solid #414650;
+  border-radius: 8px;
+  padding: 15px;
   min-width: 0;
 }
-.deck h2 { font-size: 17px; margin: 0 0 14px; }
-.left h2 { color: #51c8f2; }
-.right h2 { color: #ed9b52; }
-input {
+
+.deck h2 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 0 0 14px;
+}
+
+.left h2 { color: #39a9e8; }
+.right h2 { color: #f28b35; }
+
+input[type="text"] {
   width: 100%;
   padding: 12px;
-  border-radius: 6px;
-  border: 1px solid #414753;
-  background: #10141a;
+  background: #17191d;
   color: white;
-  margin-bottom: 10px;
+  border: 1px solid #454b55;
+  border-radius: 5px;
+  margin-bottom: 9px;
 }
+
 button {
-  background: #303844;
-  border: 0;
+  background: #383e48;
+  border: 1px solid #505966;
   color: white;
   padding: 11px 17px;
-  border-radius: 6px;
+  border-radius: 5px;
   cursor: pointer;
+  font-weight: bold;
 }
-button:hover { background: #485568; }
+
+button:hover { background: #505966; }
+
+.load-button {
+  width: 100%;
+}
+
 .player {
-  margin-top: 15px;
+  margin-top: 13px;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #090b0e;
-  border-radius: 8px;
+  background: #101216;
+  border-radius: 5px;
   display: grid;
   place-items: center;
-  color: #777f8d;
+  color: #777f8b;
 }
-.player iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; }
-.controls {
-  margin-top: 30px;
-  padding: 24px;
-  background: #1b1f26;
-  border: 1px solid #343943;
-  border-radius: 12px;
-  text-align: center;
-}
-.crossfader {
+
+.player iframe {
   width: 100%;
-  max-width: 650px;
-  margin: 20px auto;
-  accent-color: #52c7ed;
+  height: 100%;
+  border: 0;
 }
-.direction { color: #aab1bd; font-size: 13px; }
+
+.mixer {
+  margin-top: 22px;
+  padding: 25px;
+  background: #24282f;
+  border: 1px solid #414650;
+  border-radius: 8px;
+}
+
+.mixer h2 {
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 3px;
+  margin: 0 0 25px;
+}
+
+.fader-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.blue { color: #39a9e8; }
+.orange { color: #f28b35; }
+
+#crossfader {
+  width: 100%;
+  accent-color: #f28b35;
+  cursor: pointer;
+}
+
+.auto-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.auto-button {
+  min-width: 125px;
+  font-size: 13px;
+}
+
+.auto-left { border-color: #39a9e8; }
+.auto-right { border-color: #f28b35; }
+
+.stop-button {
+  background: #252930;
+  color: #f28b35;
+}
+
+.speed-area {
+  max-width: 550px;
+  margin: 30px auto 0;
+}
+
+.speed-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+#speed {
+  width: 100%;
+  accent-color: #f28b35;
+  cursor: pointer;
+}
+
+.status {
+  text-align: center;
+  margin-top: 22px;
+  color: #a4acb7;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
 @media(max-width: 750px) {
   .decks { grid-template-columns: 1fr; }
-  header { padding: 18px; }
   main { padding: 12px; }
+  header { padding: 18px; }
+  .subtitle { display: none; }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">DJ MIXER</div>
-  <div class="tagline">DUAL DECK EXPERIENCE</div>
+  <div class="logo">DJ <span>MIXER</span></div>
+  <div class="subtitle">DUAL VIDEO EXPERIENCE</div>
 </header>
 
 <main>
-  <section class="decks">
-    <div class="deck left">
-      <h2>DECK A — LEFT</h2>
-      <input id="videoA" placeholder="Incolla il link YouTube">
-      <button onclick="loadVideo('A')">CARICA VIDEO</button>
-      <div class="player" id="playerA">VIDEO A</div>
+
+<section class="decks">
+
+  <div class="deck left">
+    <h2>DECK A / LEFT</h2>
+    <input type="text" id="videoA"
+      placeholder="Incolla link YouTube">
+    <button class="load-button" onclick="loadVideo('A')">
+      CARICA VIDEO
+    </button>
+    <div class="player" id="playerA">VIDEO A</div>
+  </div>
+
+  <div class="deck right">
+    <h2>DECK B / RIGHT</h2>
+    <input type="text" id="videoB"
+      placeholder="Incolla link YouTube">
+    <button class="load-button" onclick="loadVideo('B')">
+      CARICA VIDEO
+    </button>
+    <div class="player" id="playerB">VIDEO B</div>
+  </div>
+
+</section>
+
+<section class="mixer">
+
+  <h2>CROSSFADER</h2>
+
+  <div class="fader-labels">
+    <span class="blue">A / SINISTRA</span>
+    <span class="orange">B / DESTRA</span>
+  </div>
+
+  <input type="range" id="crossfader"
+    min="0" max="100" value="50"
+    oninput="manualMove(this.value)">
+
+  <div class="auto-controls">
+
+    <button class="auto-button auto-left"
+      onclick="autoMove(0)">
+      ◀ AUTO
+    </button>
+
+    <button class="stop-button"
+      onclick="stopMove()">
+      ■ STOP
+    </button>
+
+    <button class="auto-button auto-right"
+      onclick="autoMove(100)">
+      AUTO ▶
+    </button>
+
+  </div>
+
+  <div class="speed-area">
+
+    <div class="speed-heading">
+      <span>VELOCITÀ AUTOMATICA</span>
+      <span id="speedValue" class="orange">15 secondi</span>
     </div>
 
-    <div class="deck right">
-      <h2>DECK B — RIGHT</h2>
-      <input id="videoB" placeholder="Incolla il link YouTube">
-      <button onclick="loadVideo('B')">CARICA VIDEO</button>
-      <div class="player" id="playerB">VIDEO B</div>
-    </div>
-  </section>
+    <input type="range" id="speed"
+      min="5" max="30" value="15" step="1"
+      oninput="updateSpeed(this.value)">
 
-  <section class="controls">
-    <h2>CROSSFADER</h2>
-    <div class="direction" id="direction">CENTRO</div>
-    <input class="crossfader" type="range"
-      min="0" max="100" value="50" id="crossfader"
-      oninput="updateDirection(this.value)">
-    <div class="direction">A (SX) ← MIX → B (DX)</div>
-  </section>
+  </div>
+
+  <div class="status" id="status">
+    PRONTO
+  </div>
+
+</section>
 </main>
 
 <script>
+
 function loadVideo(deck) {
   const input = document.getElementById('video' + deck);
   const container = document.getElementById('player' + deck);
+
   const match = input.value.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
   );
 
   if (!match) {
@@ -135,25 +298,79 @@ function loadVideo(deck) {
     return;
   }
 
-  const id = match[1];
-  container.innerHTML = '';
-
   const iframe = document.createElement('iframe');
-  iframe.src = 'https://www.youtube.com/embed/' + id;
+  iframe.src = 'https://www.youtube.com/embed/' + match[1];
   iframe.title = 'YouTube Deck ' + deck;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.allowFullscreen = true;
 
-  container.appendChild(iframe);
+  container.replaceChildren(iframe);
+}
+
+let animation = null;
+
+function manualMove(value) {
+  stopMove();
+  updateDirection(value);
 }
 
 function updateDirection(value) {
-  const direction = document.getElementById('direction');
+  const status = document.getElementById('status');
 
-  if (value < 45) direction.textContent = 'MIX VERSO SINISTRA ←';
-  else if (value > 55) direction.textContent = '→ MIX VERSO DESTRA';
-  else direction.textContent = 'CENTRO';
+  if (value < 45) status.textContent = 'DECK A / SINISTRA';
+  else if (value > 55) status.textContent = 'DECK B / DESTRA';
+  else status.textContent = 'CENTRO';
 }
+
+function updateSpeed(value) {
+  document.getElementById('speedValue').textContent =
+    value + ' secondi';
+}
+
+function autoMove(target) {
+  stopMove();
+
+  const fader = document.getElementById('crossfader');
+  const start = Number(fader.value);
+  const duration = Number(document.getElementById('speed').value) * 1000;
+
+  if (start === target) return;
+
+  const startTime = performance.now();
+
+  document.getElementById('status').textContent =
+    target === 0 ? 'MIX AUTOMATICO ←' : 'MIX AUTOMATICO →';
+
+  function animate(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+
+    const value = start + (target - start) * progress;
+
+    fader.value = value;
+    updateDirection(value);
+
+    if (progress < 1) {
+      animation = requestAnimationFrame(animate);
+    } else {
+      animation = null;
+      document.getElementById('status').textContent = 'MIX COMPLETATO';
+    }
+  }
+
+  animation = requestAnimationFrame(animate);
+}
+
+function stopMove() {
+  if (animation !== null) {
+    cancelAnimationFrame(animation);
+    animation = null;
+  }
+
+  document.getElementById('status').textContent = 'FERMATO';
+}
+
 </script>
+
 </body>
 </html>
