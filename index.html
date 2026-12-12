@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ MIXER</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101216;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px 30px;
+  border-bottom: 1px solid #30343b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 25px; font-weight: bold; letter-spacing: 3px; }
+.tagline { color: #858b96; font-size: 12px; }
+main { max-width: 1400px; margin: auto; padding: 25px; }
+.decks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.deck {
+  background: #1b1f26;
+  border: 1px solid #343943;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+.deck h2 { font-size: 17px; margin: 0 0 14px; }
+.left h2 { color: #51c8f2; }
+.right h2 { color: #ed9b52; }
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #414753;
+  background: #10141a;
+  color: white;
+  margin-bottom: 10px;
+}
+button {
+  background: #303844;
+  border: 0;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: #485568; }
+.player {
+  margin-top: 15px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #090b0e;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #777f8d;
+}
+.player iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; }
+.controls {
+  margin-top: 30px;
+  padding: 24px;
+  background: #1b1f26;
+  border: 1px solid #343943;
+  border-radius: 12px;
+  text-align: center;
+}
+.crossfader {
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+  accent-color: #52c7ed;
+}
+.direction { color: #aab1bd; font-size: 13px; }
+@media(max-width: 750px) {
+  .decks { grid-template-columns: 1fr; }
+  header { padding: 18px; }
+  main { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">DJ MIXER</div>
+  <div class="tagline">DUAL DECK EXPERIENCE</div>
+</header>
+
+<main>
+  <section class="decks">
+    <div class="deck left">
+      <h2>DECK A — LEFT</h2>
+      <input id="videoA" placeholder="Incolla il link YouTube">
+      <button onclick="loadVideo('A')">CARICA VIDEO</button>
+      <div class="player" id="playerA">VIDEO A</div>
+    </div>
+
+    <div class="deck right">
+      <h2>DECK B — RIGHT</h2>
+      <input id="videoB" placeholder="Incolla il link YouTube">
+      <button onclick="loadVideo('B')">CARICA VIDEO</button>
+      <div class="player" id="playerB">VIDEO B</div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <h2>CROSSFADER</h2>
+    <div class="direction" id="direction">CENTRO</div>
+    <input class="crossfader" type="range"
+      min="0" max="100" value="50" id="crossfader"
+      oninput="updateDirection(this.value)">
+    <div class="direction">A (SX) ← MIX → B (DX)</div>
+  </section>
+</main>
+
+<script>
+function loadVideo(deck) {
+  const input = document.getElementById('video' + deck);
+  const container = document.getElementById('player' + deck);
+  const match = input.value.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+
+  if (!match) {
+    alert('Inserisci un link YouTube valido.');
+    return;
+  }
+
+  const id = match[1];
+  container.innerHTML = '';
+
+  const iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube.com/embed/' + id;
+  iframe.title = 'YouTube Deck ' + deck;
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.allowFullscreen = true;
+
+  container.appendChild(iframe);
+}
+
+function updateDirection(value) {
+  const direction = document.getElementById('direction');
+
+  if (value < 45) direction.textContent = 'MIX VERSO SINISTRA ←';
+  else if (value > 55) direction.textContent = '→ MIX VERSO DESTRA';
+  else direction.textContent = 'CENTRO';
+}
+</script>
+</body>
+</html>
